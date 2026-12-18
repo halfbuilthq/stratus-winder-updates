@@ -1,0 +1,15 @@
+Stratus Winder 0.2.3 — signed wireless update distribution
+
+First release prepared for the dedicated Stratus update repository.
+
+- Retains the 0.2.2 winding behaviour, display, controls and configured limits.
+- Retains command-pulse counting and the optional optical sensor mode.
+- Retains saved pickup programs, machine settings and workshop Wi-Fi settings.
+- Retains stopped/disarmed update checks and drive inhibit through restart.
+- Uses the same verification key as the installed 0.2.2 firmware.
+
+This revision changes the version identifier and distribution documentation;
+there are no motor, pin-map, screen or motion-policy changes.
+
+Update repository: halfbuilthq/stratus-winder-updates
+The device installs only an explicitly requested, verified, newer release.
