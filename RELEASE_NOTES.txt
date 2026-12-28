@@ -1,15 +1,36 @@
-Stratus Winder 0.2.3 — signed wireless update distribution
+Stratus Winder 0.2.6 — Reliable OTA validation with the portal open
 
-First release prepared for the dedicated Stratus update repository.
+Status polling now reads cached rollback availability instead of verifying the
+inactive flash image every 300 ms. ESP-IDF 4.4 image verification uses a shared,
+non-reentrant flash mapping handle; overlapping rollback scans and OTA image
+validation can reject a correctly downloaded image. Rollback availability is
+refreshed after boot validation and completed update work, and an actual restore
+request still checks the image before proceeding. SDK image validation remains
+mandatory. Validation failures now include the SDK error name.
 
-- Retains the 0.2.2 winding behaviour, display, controls and configured limits.
-- Retains command-pulse counting and the optional optical sensor mode.
-- Retains saved pickup programs, machine settings and workshop Wi-Fi settings.
-- Retains stopped/disarmed update checks and drive inhibit through restart.
-- Uses the same verification key as the installed 0.2.2 firmware.
+On the actual controller, the 0.2.4 to 0.2.5 wireless update succeeded after
+closing the polling portal. The new boot was healthy, disarmed, and retained
+the selected 6,197-turn / 1,200 RPM program with restart output holds reported.
 
-This revision changes the version identifier and distribution documentation;
-there are no motor, pin-map, screen or motion-policy changes.
+Includes the 0.2.5 GitHub OTA download fix:
 
-Update repository: halfbuilthq/stratus-winder-updates
-The device installs only an explicitly requested, verified, newer release.
+Fixes OTA update checks and downloads failing with the misleading message
+"HTTPS connection failed; check Wi-Fi and time".
+
+GitHub release assets redirect to signed URLs longer than the ESP HTTP
+client's default 512-byte transmit buffer. The updater now explicitly uses
+4096 bytes for outgoing requests, retaining its 2048-byte URL limit and
+separate receive buffer. USB diagnostics reproduced "HTTP_CLIENT: Out of
+buffer" on 0.2.2; the corrected USB test build successfully followed the
+941-byte redirect and verified the published manifest.
+
+HTTPS certificate verification, signed manifests, image hash/size checks,
+board/version checks, stopped/disarmed maintenance and boot rollback remain
+in place. Request failures now report the SDK error and socket error instead
+of attributing every failure to Wi-Fi or time.
+
+Winding logic, pin assignments, stored programs and configured limits are
+unchanged. Version 0.2.4 was the local USB test baseline; 0.2.5 is the release
+used to verify a complete wireless update from that baseline.
+
+Update source: halfbuilthq/stratus-winder-updates
