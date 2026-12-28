@@ -1,4 +1,12 @@
-Stratus Winder 0.2.6 — Reliable OTA validation with the portal open
+Stratus Winder 0.2.7 — Reliable OTA validation with the portal open
+
+Uses the same updater as 0.2.6. The upgrade from 0.2.6 to 0.2.7 was verified
+on the controller with USB disconnected and the portal left open throughout
+download, validation and restart. The final boot was healthy and disarmed;
+the selected program, speed limit and restart output holds were retained.
+No further control, winding or pin changes.
+
+OTA validation fix introduced in 0.2.6:
 
 Status polling now reads cached rollback availability instead of verifying the
 inactive flash image every 300 ms. ESP-IDF 4.4 image verification uses a shared,

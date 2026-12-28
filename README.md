@@ -10,11 +10,12 @@ Signed wireless firmware releases for the Stratus pickup winder (ESP32-S3 N16R8)
 4. The winder verifies the update, restarts and returns disarmed.
 
 Updates are installed only when explicitly requested. Saved programs and machine
-settings are retained. The 0.2.4 to 0.2.5 wireless installation was verified on
-the controller with USB disconnected: it returned healthy and disarmed, with
-the selected program retained. Version 0.2.6 also prevents the portal's status
-polling from scanning the inactive image during final OTA validation.
-Winding behaviour remains unchanged from 0.2.2.
+settings are retained. The 0.2.6 to 0.2.7 wireless installation was verified on
+the controller with USB disconnected and the portal left open throughout
+download, validation and restart. It returned healthy and disarmed with the
+selected program and speed limit retained. The updater fixes GitHub redirect
+request sizes and prevents status polling from scanning the inactive image
+during final OTA validation. Winding behaviour remains unchanged from 0.2.2.
 
 Each release contains `stratus-winder.bin` and `stratus-winder-manifest.json`.
 The firmware verifies the manifest signature, board, version, image length and
